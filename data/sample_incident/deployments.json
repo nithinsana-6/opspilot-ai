@@ -1,0 +1,20 @@
+[
+  {
+    "id": "deploy-001",
+    "timestamp": "2026-07-05T15:29:00Z",
+    "service": "checkout-api",
+    "version": "2026.07.05.3",
+    "author": "release-bot",
+    "status": "completed",
+    "change_summary": "Changed payment client timeout from 1500ms to 200ms and enabled stricter retry policy."
+  },
+  {
+    "id": "deploy-002",
+    "timestamp": "2026-07-05T13:10:00Z",
+    "service": "payments-worker",
+    "version": "2026.07.05.1",
+    "author": "release-bot",
+    "status": "completed",
+    "change_summary": "Background dependency update with no queue-consumer behavior changes."
+  }
+]

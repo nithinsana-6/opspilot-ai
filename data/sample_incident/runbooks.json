@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rb-checkout-rollback",
+    "service": "checkout-api",
+    "title": "Checkout API 5xx After Deployment",
+    "symptoms": [
+      "5xx rate increases shortly after checkout-api deployment",
+      "Payment client timeout or upstream unavailable errors",
+      "Circuit breaker opens for payments-worker"
+    ],
+    "actions": [
+      "Compare latest checkout-api deployment diff with previous stable release.",
+      "Validate payment client timeout, retry policy, and circuit breaker settings.",
+      "Watch checkout submit 5xx rate and p95 latency for 10 minutes after mitigation."
+    ],
+    "rollback_steps": [
+      "Roll back checkout-api to the previous stable version.",
+      "Confirm traffic returns to baseline error rate below 1%.",
+      "Create follow-up ticket for config validation tests before redeploy."
+    ],
+    "owners": ["checkout-oncall", "platform-oncall"],
+    "tags": ["checkout", "5xx", "deployment", "rollback", "timeout", "release"]
+  },
+  {
+    "id": "rb-payment-queue-lag",
+    "service": "payments-worker",
+    "title": "Payment Queue Lag Investigation",
+    "symptoms": [
+      "Queue lag rises",
+      "Payment authorization throughput drops",
+      "Checkout retries increase worker load"
+    ],
+    "actions": [
+      "Check worker concurrency, queue depth, and downstream provider latency.",
+      "Confirm whether lag is primary or caused by upstream retry pressure.",
+      "Scale workers only after validating downstream dependency capacity."
+    ],
+    "rollback_steps": [
+      "Reduce upstream retries if retry storms are detected.",
+      "Scale worker deployment back to baseline after queue lag normalizes."
+    ],
+    "owners": ["payments-oncall"],
+    "tags": ["payments", "queue", "lag", "worker", "retry"]
+  },
+  {
+    "id": "rb-db-connection-pool",
+    "service": "checkout-api",
+    "title": "Database Connection Pool Saturation",
+    "symptoms": [
+      "Database connection refused errors",
+      "Postgres connection pool exhausted",
+      "Latency increases across read/write endpoints"
+    ],
+    "actions": [
+      "Check active connections, pool saturation, and long-running queries.",
+      "Confirm recent schema migrations or connection-string changes.",
+      "Temporarily increase pool capacity only after confirming database headroom."
+    ],
+    "rollback_steps": [
+      "Rollback schema or configuration changes if they caused connection churn.",
+      "Restore previous pool settings after traffic stabilizes."
+    ],
+    "owners": ["database-oncall", "platform-oncall"],
+    "tags": ["postgres", "database", "connection", "pool", "latency"]
+  }
+]

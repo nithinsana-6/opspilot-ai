@@ -1,0 +1,11 @@
+[project]
+name = "opspilot-ai"
+version = "0.1.0"
+description = "AI-assisted incident triage and runbook retrieval workbench for DevOps and SRE teams."
+requires-python = ">=3.10"
+authors = [{ name = "Nithin Reddy Sana" }]
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

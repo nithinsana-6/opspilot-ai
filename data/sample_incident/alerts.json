@@ -1,0 +1,43 @@
+[
+  {
+    "id": "alert-001",
+    "service": "checkout-api",
+    "severity": "critical",
+    "metric": "http_5xx_rate",
+    "value": 18.7,
+    "threshold": 5.0,
+    "timestamp": "2026-07-05T15:34:00Z",
+    "description": "5xx rate above threshold for checkout-api after latest deployment.",
+    "labels": {
+      "environment": "production",
+      "region": "us-central1"
+    }
+  },
+  {
+    "id": "alert-002",
+    "service": "checkout-api",
+    "severity": "high",
+    "metric": "p95_latency_ms",
+    "value": 2400,
+    "threshold": 850,
+    "timestamp": "2026-07-05T15:36:00Z",
+    "description": "p95 latency exceeded SLO target for checkout-api.",
+    "labels": {
+      "environment": "production",
+      "region": "us-central1"
+    }
+  },
+  {
+    "id": "alert-003",
+    "service": "payments-worker",
+    "severity": "medium",
+    "metric": "queue_lag",
+    "value": 14200,
+    "threshold": 5000,
+    "timestamp": "2026-07-05T15:40:00Z",
+    "description": "Payment queue lag increasing due to upstream checkout failures.",
+    "labels": {
+      "environment": "production"
+    }
+  }
+]
