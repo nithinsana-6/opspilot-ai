@@ -2,6 +2,8 @@
 
 AI-assisted incident triage and runbook retrieval workbench for DevOps and SRE teams.
 
+Live demo: [opspilot-ai-elkcx4q97w5a9sebdkskg4.streamlit.app](https://opspilot-ai-elkcx4q97w5a9sebdkskg4.streamlit.app)
+
 OpsPilot AI analyzes alerts, logs, deployment events, and runbooks to produce a release/incident readiness report with severity, likely root causes, evidence, and recommended next actions. The first version is deterministic and offline, so recruiters and CI systems can run it without API keys.
 
 ## Why This Project Exists
