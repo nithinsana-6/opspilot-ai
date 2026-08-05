@@ -4,11 +4,11 @@ AI-assisted incident triage and runbook retrieval workbench for DevOps and SRE t
 
 Live demo: [opspilot-ai-elkcx4q97w5a9sebdkskg4.streamlit.app](https://opspilot-ai-elkcx4q97w5a9sebdkskg4.streamlit.app)
 
-OpsPilot AI analyzes alerts, logs, deployment events, and runbooks to produce a release/incident readiness report with severity, likely root causes, evidence, and recommended next actions. The first version is deterministic and offline, so recruiters and CI systems can run it without API keys.
+OpsPilot AI analyzes alerts, logs, deployment events, and runbooks to produce a release/incident readiness report with severity, likely root causes, evidence, and recommended next actions. The first version is deterministic and offline, so it runs without API keys and produces reproducible results in both demos and CI.
 
 ## Why This Project Exists
 
-Production incidents are usually not blocked by a lack of dashboards. They are blocked by slow context gathering: which service changed, which alerts fired, which logs matter, what runbook applies, and what action is safe. OpsPilot AI demonstrates how AI-assisted operations can reduce that investigation time while keeping every recommendation tied to evidence.
+Production incidents are rarely blocked by a lack of dashboards. They're blocked by slow context gathering: which service changed, which alerts fired, which logs matter, what runbook applies, and what action is safe. OpsPilot AI is my attempt at cutting that investigation time down while keeping every recommendation tied to evidence.
 
 ## Features
 
@@ -44,14 +44,6 @@ pip install -r requirements-streamlit.txt
 streamlit run streamlit_app.py
 ```
 
-## Recruiter Demo Story
-
-1. Load the sample incident.
-2. Show how alerts, logs, and deploy events are correlated.
-3. Explain the root-cause hypothesis and evidence trail.
-4. Open the retrieved runbook and recommended rollback/verification steps.
-5. Show tests, CI, Dockerfile, and docs to prove the project is production-minded.
-
 ## Tech Stack
 
 Python, deterministic retrieval, incident scoring, evidence ranking, Streamlit, Docker, GitHub Actions, JSON/Markdown reporting.
@@ -59,7 +51,3 @@ Python, deterministic retrieval, incident scoring, evidence ranking, Streamlit, 
 ## Deploy
 
 See `docs/DEPLOY_STREAMLIT.md`. The recommended Streamlit Cloud main file is `streamlit_app.py`. Streamlit is included in the root `requirements.txt` so Streamlit Cloud can install the app automatically.
-
-## Resume Bullet
-
-Built OpsPilot AI, an AI-assisted SRE incident triage and runbook retrieval workbench that correlates alerts, logs, deployments, and runbooks to generate severity scores, root-cause hypotheses, evidence-backed recommendations, and Markdown/JSON incident reports.
